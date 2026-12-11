@@ -1,0 +1,41 @@
+# Secure Knowledge Assistant: copy to .env and set OPENROUTER_API_KEY.
+OPENROUTER_API_KEY=
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+# Sent to OpenRouter as HTTP-Referer / X-Title.
+APP_URL=http://localhost:8080
+APP_TITLE=Secure Knowledge Assistant
+# Any OpenRouter chat model, e.g. openai/gpt-4o-mini or google/gemini-2.5-flash.
+LLM_MODEL=nvidia/nemotron-3.5-super-vl:free
+# Optional cheaper model for route/grade/rewrite; defaults to LLM_MODEL.
+LLM_GRADER_MODEL=
+LLM_TEMPERATURE=0
+# Per-call timeout in milliseconds.
+LLM_TIMEOUT_MS=60000
+LLM_MAX_RETRIES=3
+# openrouter | local (local = Xenova/bge-small-en-v1.5 via @huggingface/transformers).
+EMBEDDINGS_PROVIDER=openrouter
+EMBEDDINGS_MODEL=nvidia/nemotron-3.5-embed-8b:free
+# Chunks per embeddings request at ingest (1-128).
+EMBEDDINGS_BATCH_SIZE=16
+# Prepended to queries / chunk text before embedding (changing them triggers a rebuild).
+EMBEDDINGS_QUERY_PREFIX=
+EMBEDDINGS_DOC_PREFIX=
+# openrouter | local | llm | none
+RERANKER=openrouter
+RERANKER_MODEL=nvidia/nemotron-3.5-rerank-8b:free
+# Minimum rerank score for a chunk to be graded (tuned for the default reranker).
+RELEVANCE_THRESHOLD=0.08
+# Results per search (1-10).
+RETRIEVAL_TOP_K=5
+# subsection | chapter
+CHUNK_STRATEGY=subsection
+DOCS_DIR=./sample_docs
+INDEX_PATH=./data/index.json
+API_KEYS_PATH=./config/api-keys.json
+AUDIT_LOG_PATH=./logs/audit.jsonl
+LOG_LEVEL=info
+PORT=8080
+# If > 0, not-found tool results wait until this many ms have passed.
+NOT_FOUND_MIN_LATENCY_MS=0
+# stdio MCP only: the API key the Claude Desktop process acts as.
+SKA_API_KEY=

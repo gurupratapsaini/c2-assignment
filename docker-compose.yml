@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    image: secure-knowledge-assistant:latest
+    env_file: .env
+    ports: ["8080:8080"]
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+      - ./data:/app/data # lets a rebuilt index persist
+    restart: unless-stopped

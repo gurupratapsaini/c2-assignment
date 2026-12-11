@@ -1,0 +1,32 @@
+{
+  "keys": [
+    {
+      "name": "hr_key",
+      "team": "hr",
+      "sha256": "52d392a717f7a5764acdc39b6b0746ede2a0341aaa839ab50f3baab2c59d5a02",
+      "active": true,
+      "created_at": "2026-12-11"
+    },
+    {
+      "name": "finance_key",
+      "team": "finance",
+      "sha256": "60bde8e8d9ae17a058139024435c2b1e48517f416c134e9c0e22c309ad753b74",
+      "active": true,
+      "created_at": "2026-12-11"
+    },
+    {
+      "name": "general_key",
+      "team": "general",
+      "sha256": "de799c2ee60e9a2623735e3691281e5362edfea1f138c20d2cd9a3baf205fd12",
+      "active": true,
+      "created_at": "2026-12-11"
+    },
+    {
+      "name": "revoked_key",
+      "team": "finance",
+      "sha256": "33bef4356d844bc1a112a09b0a94395262534fe7a0ee94c3821f982b4927cb6f",
+      "active": false,
+      "created_at": "2026-12-11"
+    }
+  ]
+}
